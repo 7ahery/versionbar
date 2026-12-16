@@ -36,7 +36,16 @@ All work goes through root npm scripts. `lint` and `test` run every part; the `:
 | `npm run doctor` | Check that node, npm, uv, rustc and cargo meet the repo pins, using `versionbar check` live on this machine with your normal VersionBar config (an invalid config file is reported as such). Failures name the tool and print the fix; exits 1 if anything is unmet. It checks only the contributor toolchain, not the tray app or installers |
 | `npm run lint` | `lint:core`: ruff check and format check, ty. `lint:repo`: taplo (check and format, including the built-in tool definitions against their schema), actionlint. `lint:gen`: fails if any generated file is stale. `lint:ui`: `tsc --noEmit`, ESLint (typescript-eslint, react-hooks), Prettier. `lint:rust`: rustfmt, clippy `-D warnings`, cargo-deny |
 
-CI runs the core, repo and UI checks on Windows and Ubuntu and the Rust checks on Windows only (the shell ships only for Windows, and building Tauri on Linux needs extra system packages). It also checks that PR titles follow Conventional Commits.
+CI runs the core, repo and UI checks on Windows and Ubuntu and the Rust checks on Windows only (the shell ships only for Windows, and building Tauri on Linux needs extra system packages). It also checks that PR titles and commit messages follow Conventional Commits.
+
+## Commit messages
+
+release-please picks the next version and writes the changelog from the commits on `main`, and silently skips any it cannot parse. So every commit needs the form `type: description` or `type(scope): description`, with one of the usual types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Merge commits are exempt. The rules are in `commitlint.config.mjs`.
+
+- **Locally:** `npm install` points this repository's `core.hooksPath` at `.githooks/`, whose `commit-msg` hook rejects a bad message.
+- **In CI:** the "Conventional Commit messages" job checks every commit in a pull request. On a direct push to `main` it can only report a bad message after the fact.
+
+`git revert` and `git commit --fixup` write messages that do not qualify: reword a revert to `revert: ...`, and use `--no-verify` for a fixup you will squash before pushing.
 
 ## Tray app
 
@@ -70,6 +79,7 @@ Everything runs through `uv`, so one prerequisite covers Python and the non-Node
 | Python dependencies | `core/pyproject.toml`, then `uv lock --project core` (commit `core/uv.lock`) |
 | UI and Tauri CLI dependencies | exact versions in `app/package.json`, then `npm install` (commit `package-lock.json`) |
 | Rust dependencies | `app/src-tauri/Cargo.toml`, then `cargo update` (commit `app/src-tauri/Cargo.lock`). Keep the `tauri` crate and `@tauri-apps/api`/`@tauri-apps/cli` on the same minor version |
+| commitlint | exact versions in the root `package.json`, then `npm install` (commit `package-lock.json`) |
 | cargo-deny | `tool:` in `.github/workflows/ci.yml`; policy in `app/src-tauri/deny.toml` |
 | taplo, actionlint | the `lint:repo` script in `package.json` |
 | GitHub Actions | exact tags in `.github/workflows/ci.yml` |

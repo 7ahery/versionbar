@@ -62,6 +62,35 @@ jobs:
       - run: npm run lint:rust
       - run: npm run test:rust
 
+  # Runs on main too: a direct push skips the pull request checks, so this at least reports it.
+  commit-messages:
+    name: Conventional Commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The whole history, so both ends of the range exist.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # git picks the commits, not commitlint's --from/--to: that range includes merge commits and
+      # is an error when empty.
+      - run: |
+          # On its own line, so a range git cannot resolve fails the job.
+          commits=$(git rev-list --no-merges "$FROM..$TO")
+          status=0
+          for sha in $commits; do
+            git log -1 --format='%h %s' "$sha"
+            git log -1 --format=%B "$sha" | npx --no-install commitlint || status=1
+          done
+          exit $status
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event.pull_request.head.sha || github.sha }}
+
   pr-title:
     name: Conventional Commit PR title
     if: github.event_name == 'pull_request'

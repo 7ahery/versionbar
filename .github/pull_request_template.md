@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- What changed and why. The PR title must follow Conventional Commits. -->
+<!-- What changed and why. The PR title and every commit must follow Conventional Commits. -->
 
 ## Rust changes: what and why (plain English)
 
