@@ -1,0 +1,10 @@
+#!/bin/sh
+# Enabled by `npm install` (the `prepare` script). CI repeats this check on pull requests, but a
+# direct push to main is only ever stopped here.
+[ -e "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+
+if ! npx --no-install commitlint --edit "$1"; then
+  echo "Commit messages must follow Conventional Commits, for example: fix(app): keep the popup open" >&2
+  echo "If commitlint was not found, run \`npm install\` first." >&2
+  exit 1
+fi

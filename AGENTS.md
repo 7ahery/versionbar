@@ -56,7 +56,7 @@ Releases come from CI only (release-please, Conventional Commit PR titles, tag-t
 
 ## Workflow
 
-- PR titles must follow Conventional Commits (CI-enforced); commit messages should too.
+- PR titles and every commit message must follow Conventional Commits. CI checks both; the `commit-msg` hook, enabled by `npm install`, also rejects a bad message locally.
 - Root npm scripts are the one interface: `dev`, `cli`, `test`, `lint`, `gen`, `doctor`, `build`. Run `lint` and `test` before finishing.
 - Windows setup: see `docs/setup/windows.md`.
 - Every PR touching Rust must include a plain-English "what and why" section (see `.github/pull_request_template.md`). The maintainer does not know Rust and reviews behaviour from that explanation.
