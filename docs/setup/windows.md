@@ -121,4 +121,4 @@ npm install                                # UI and Tauri CLI (npm workspace app
 cargo install cargo-deny@0.20.2 --locked   # licence/advisory checks in `npm run lint` (CI's version)
 ```
 
-Then `npm run dev` launches the tray app with hot reload (see README).
+Then `npm run dev` launches the tray app with hot reload (see [development.md](../development.md)).

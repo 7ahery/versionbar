@@ -1,6 +1,6 @@
 # Installer: CI build and install proof
 
-The `Installer` workflow (`.github/workflows/installer.yml`) builds the per-user NSIS installer on a clean `windows-latest` runner with `npm run build`, and uploads it with `SHA256SUMS.txt` as the artifact `installer-<commit sha>`. It runs on every push to a `ticket/**` or `integration/**` branch and on manual dispatch; those builds sign nothing. The release workflow calls it with `sign-updater: true`, which adds the signed updater signature (`<installer>.sig`) to the artifact; see the README's Releases section. The installer itself is unsigned in v1 either way.
+The `Installer` workflow (`.github/workflows/installer.yml`) builds the per-user NSIS installer on a clean `windows-latest` runner with `npm run build`, and uploads it with `SHA256SUMS.txt` as the artifact `installer-<commit sha>`. It runs on every push to a `ticket/**` or `integration/**` branch and on manual dispatch; those builds sign nothing. The release workflow calls it with `sign-updater: true`, which adds the signed updater signature (`<installer>.sig`) to the artifact; see [releasing.md](../releasing.md). The installer itself is unsigned in v1 either way.
 
 ## Verify a download
 
