@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/7ahery/versionbar/compare/v0.1.1...v0.1.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update Rust packages with security advisories ([f33ba8e](https://github.com/7ahery/versionbar/commit/f33ba8e5707d355d4045d9b9729d9e801ccef102))
+* **deps:** update Rust packages with security advisories ([db7b680](https://github.com/7ahery/versionbar/commit/db7b6801b5fd05ad14b848d5678b0e2e4f9d596c))
+
 ## [0.1.1](https://github.com/7ahery/versionbar/compare/v0.1.0...v0.1.1) (2026-10-29)
 
 
